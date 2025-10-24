@@ -1,0 +1,38 @@
+{
+  "name": "@token-switch/desktop",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "dev:next": "next dev --turbopack --port 3100",
+    "build:next": "next build --turbopack",
+    "tauri": "tauri",
+    "lint": "biome check --write --unsafe",
+    "clean": "rm -rf .next .next-env.d.ts src-tauri/target"
+  },
+  "dependencies": {
+    "@token-switch/types": "workspace:*",
+    "@token-switch/ui": "workspace:*",
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "~2",
+    "@tauri-apps/plugin-fs": "~2",
+    "@tauri-apps/plugin-os": "~2",
+    "@tauri-apps/plugin-store": "~2",
+    "@tauri-apps/plugin-process": "~2",
+    "next": "15.5.2",
+    "next-themes": "^0.4.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "sonner": "^2.0.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@tauri-apps/cli": "^2.8.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
