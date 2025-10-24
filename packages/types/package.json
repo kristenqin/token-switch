@@ -1,0 +1,15 @@
+{
+  "name": "@token-switch/types",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "biome check --write --unsafe",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.2",
+    "typescript": "^5"
+  }
+}
