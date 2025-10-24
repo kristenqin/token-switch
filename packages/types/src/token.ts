@@ -11,7 +11,7 @@ export interface TokenConfig {
 
 export interface AppConfig {
   envFilePath: string; // .env文件路径
-  autoRestartIDE: boolean; // 自动重启IDE
+  autoRestartIde: boolean; // 自动重启IDE
   theme: "light" | "dark" | "system";
 }
 

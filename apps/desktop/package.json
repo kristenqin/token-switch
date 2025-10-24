@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",
-    "dev:next": "next dev --turbopack --port 3100",
-    "build:next": "next build --turbopack",
+    "dev:next": "next dev --port 3100",
+    "build:next": "next build",
     "tauri": "tauri",
     "lint": "biome check --write --unsafe",
     "clean": "rm -rf .next .next-env.d.ts src-tauri/target"
