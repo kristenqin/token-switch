@@ -64,23 +64,23 @@ export function TokenCard({
     <div
       className={`rounded-lg p-4 border transition-colors ${
         token.isActive
-          ? "bg-blue-50 border-blue-200"
-          : "bg-white border-gray-200 hover:border-gray-300"
+          ? "bg-primary/10 border-primary/20"
+          : "bg-card border-border hover:border-border/80"
       }`}
     >
       <div className="flex items-center justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-lg">{getServiceIcon(token.service)}</span>
-            <h3 className="font-medium text-gray-900">{token.name}</h3>
+            <h3 className="font-medium text-foreground">{token.name}</h3>
             {token.isActive && (
-              <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+              <span className="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full">
                 当前激活
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-500 mb-1">{maskToken(token.token)}</p>
-          <p className="text-xs text-gray-400">环境变量: {token.envVar}</p>
+          <p className="text-sm text-muted-foreground mb-1">{maskToken(token.token)}</p>
+          <p className="text-xs text-muted-foreground/80">环境变量: {token.envVar}</p>
         </div>
 
         <div className="flex items-center gap-2">
