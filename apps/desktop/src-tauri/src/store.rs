@@ -1,61 +1,28 @@
 use crate::types::{AppData, TokenConfig, CreateTokenInput, UpdateTokenInput, AppConfig};
 use chrono::Utc;
-use std::collections::HashMap;
-use tauri::{AppHandle, Manager, State};
-use tauri_plugin_store::{Store, StoreExt};
+use tauri::AppHandle;
+use tauri_plugin_store::StoreExt;
 use uuid::Uuid;
 
-pub struct AppState {
-    pub store: std::sync::Mutex<Option<Store<tauri::Wry>>>,
-}
-
-impl AppState {
-    pub fn new() -> Self {
-        Self {
-            store: std::sync::Mutex::new(None),
-        }
-    }
-}
-
-pub fn init_store(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
-    let mut store = StoreExt::store(app, "tokens.json".parse()?)?;
+pub fn get_app_data(app: &AppHandle) -> Result<AppData, Box<dyn std::error::Error>> {
+    let mut store = StoreExt::store(app, "tokens.json")?;
     
-    // 初始化默认数据
     if !store.has("app_data") {
         let default_data = AppData::default();
-        store.set("app_data".to_string(), serde_json::to_value(default_data)?);
+        store.set("app_data".to_string(), serde_json::to_value(default_data.clone())?);
         store.save()?;
-    }
-
-    // 存储到全局状态
-    let app_state: State<AppState> = app.state();
-    *app_state.store.lock().unwrap() = Some(store);
-    
-    Ok(())
-}
-
-pub fn get_app_data(app: &AppHandle) -> Result<AppData, Box<dyn std::error::Error>> {
-    let app_state: State<AppState> = app.state();
-    let store_guard = app_state.store.lock().unwrap();
-    
-    if let Some(store) = store_guard.as_ref() {
+        Ok(default_data)
+    } else {
         let value = store.get("app_data").unwrap_or_default();
         let app_data: AppData = serde_json::from_value(value)?;
         Ok(app_data)
-    } else {
-        Ok(AppData::default())
     }
 }
 
 pub fn save_app_data(app: &AppHandle, data: &AppData) -> Result<(), Box<dyn std::error::Error>> {
-    let app_state: State<AppState> = app.state();
-    let mut store_guard = app_state.store.lock().unwrap();
-    
-    if let Some(store) = store_guard.as_mut() {
-        store.set("app_data".to_string(), serde_json::to_value(data)?);
-        store.save()?;
-    }
-    
+    let mut store = StoreExt::store(app, "tokens.json")?;
+    store.set("app_data".to_string(), serde_json::to_value(data)?);
+    store.save()?;
     Ok(())
 }
 

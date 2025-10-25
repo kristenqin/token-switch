@@ -40,7 +40,7 @@ pub struct AppConfig {
 impl Default for AppConfig {
     fn default() -> Self {
         Self {
-            env_file_path: "~/.env".to_string(),
+            env_file_path: crate::env::get_default_env_path(),
             auto_restart_ide: true,
             theme: "system".to_string(),
         }

@@ -3,8 +3,8 @@ use tauri::Manager;
 mod types;
 mod store;
 mod commands;
+mod env;
 
-use store::AppState;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -14,7 +14,6 @@ pub fn run() {
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_process::init())
-        .manage(AppState::new())
         .invoke_handler(tauri::generate_handler![
             commands::create_token,
             commands::get_tokens,
@@ -23,13 +22,12 @@ pub fn run() {
             commands::activate_token,
             commands::get_config,
             commands::update_config,
+            commands::validate_env_path,
+            commands::get_default_env_path,
+            commands::get_env_status,
+            commands::clear_env_vars,
         ])
         .setup(|app| {
-            // 初始化存储
-            if let Err(e) = store::init_store(&app.handle()) {
-                eprintln!("Failed to initialize store: {}", e);
-            }
-            
             #[cfg(debug_assertions)]
             {
                 let window = app.get_webview_window("main").unwrap();
