@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -22,15 +18,9 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@token-switch/ui": [
-        "../../packages/ui/src"
-      ],
-      "@token-switch/types": [
-        "../../packages/types/src"
-      ]
+      "@/*": ["./src/*"],
+      "@token-switch/ui": ["../../packages/ui/src"],
+      "@token-switch/types": ["../../packages/types/src"]
     },
     "target": "ES2017"
   },
@@ -41,7 +31,5 @@
     "next-env.d.ts",
     "out/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }
