@@ -1,0 +1,53 @@
+{
+  "$schema": "../gen/schemas/capability.json",
+  "identifier": "main-capability",
+  "description": "Main application capability with all required permissions",
+  "context": "local",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:app:default",
+    "core:window:default",
+    "dialog:default",
+    "dialog:allow-confirm",
+    "dialog:allow-ask",
+    "dialog:allow-message",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "fs:default",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-read-dir",
+    "fs:allow-create",
+    "fs:allow-remove",
+    "fs:allow-exists",
+    "fs:allow-mkdir",
+    "os:default",
+    "os:allow-platform",
+    "os:allow-arch",
+    "os:allow-family",
+    "os:allow-version",
+    "os:allow-os-type",
+    "os:allow-locale",
+    "store:default",
+    "store:allow-get",
+    "store:allow-set",
+    "store:allow-has",
+    "store:allow-delete",
+    "store:allow-clear",
+    "store:allow-reset",
+    "store:allow-keys",
+    "store:allow-values",
+    "store:allow-entries",
+    "store:allow-length",
+    "store:allow-load",
+    "store:allow-save",
+    "process:default",
+    "process:allow-restart"
+  ],
+  "allow": [
+    {
+      "path": "**"
+    }
+  ]
+}
